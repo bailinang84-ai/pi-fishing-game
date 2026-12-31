@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pi 逐浪钓鱼</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#063b55;color:white;font-family:Arial,sans-serif;text-align:center}
+header{padding:20px;background:#052c40}
+h1{margin:8px;color:#ffd76a}
+.stats{display:flex;justify-content:space-around;padding:15px;background:#07516b}
+#scene{height:390px;position:relative;overflow:hidden;background:linear-gradient(#55c7e8 0%,#a5e5e9 25%,#087caa 26%,#03415f 100%)}
+#sun{position:absolute;top:25px;right:35px;font-size:45px}
+#boat{position:absolute;top:75px;left:50%;transform:translateX(-50%);font-size:55px}
+#wave{position:absolute;top:145px;width:100%;font-size:25px}
+#fish{position:absolute;top:245px;left:45%;font-size:35px}
+#message{padding:15px;color:#ffe28a;font-size:18px}
+button{background:#ffc94d;border:0;border-radius:12px;padding:14px 22px;margin:8px;font-size:17px;font-weight:bold}
+button:active{transform:scale(.96)}
+footer{padding:15px;color:#c5e5ed}
+</style>
+</head>
+<body>
+<header>
+<h1>🎣 Pi 逐浪钓鱼</h1>
+<div>开启你的海上垂钓之旅</div>
+</header>
+<div class="stats">
+<div>金币：<b id="coins">100</b></div>
+<div>鱼获：<b id="catches">0</b></div>
+<div>等级：<b id="level">1</b></div>
+</div>
+<div id="scene">
+<div id="sun">☀️</div>
+<div id="boat">🚣</div>
+<div id="wave">🌊 🌊 🌊 🌊 🌊</div>
+<div id="fish">🐟</div>
+</div>
+<div id="message">欢迎来到逐浪钓鱼！</div>
+<button onclick="cast()">🎣 开始抛竿</button>
+<button onclick="upgrade()">⬆️ 升级鱼竿（50金币）</button>
+<footer>Pi 逐浪钓鱼 · 体验版 v0.1.0</footer>
+<script>
+let coins=100,catches=0,level=1,busy=false;
+function update(){
+document.getElementById('coins').textContent=coins;
+document.getElementById('catches').textContent=catches;
+document.getElementById('level').textContent=level;
+}
+function cast(){
+if(busy)return;
+busy=true;
+document.getElementById('message').textContent='鱼竿已经抛出，鱼儿正在靠近……';
+document.getElementById('fish').textContent='🐟';
+setTimeout(()=>{
+let success=Math.random()<0.65+level*0.05;
+if(success){
+let reward=10+Math.floor(Math.random()*20)*level;
+coins+=reward;catches++;
+document.getElementById('message').textContent='🎉 钓到一条鱼！获得 '+reward+' 金币！';
+document.getElementById('fish').textContent='🐠';
+}else{
+document.getElementById('message').textContent='鱼儿跑掉了，再试一次吧！';
+}
+update();busy=false;
+},1800);
+}
+function upgrade(){
+if(coins<50){
+document.getElementById('message').textContent='金币不足，先去钓鱼吧！';
+return;
+}
+coins-=50;level++;update();
+document.getElementById('message').textContent='鱼竿升级成功！当前等级：'+level;
+}
+update();
+</script>
+</body>
+</html>
